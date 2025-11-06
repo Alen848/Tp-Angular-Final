@@ -1,0 +1,73 @@
+<div class="container">
+  <!-- Header Rediseñado -->
+  <header class="app-header">
+    <h1 class="app-title">🎯 Control Académico</h1>
+    <p class="app-subtitle">Plataforma avanzada de gestión estudiantil</p>
+  </header>
+
+  <!-- Sección de registro de estudiantes -->
+  <section class="glass-card">
+    <h2 class="section-title">
+      ✨ Registro de Estudiantes
+    </h2>
+    <app-student-form (studentAdded)="onStudentAdded()"></app-student-form>
+  </section>
+
+  <!-- Directorio de estudiantes -->
+  <section class="glass-card">
+    <h2 class="section-title">
+      📚 Directorio Estudiantil
+    </h2>
+    
+    <div class="table-container">
+      <table class="students-table">
+        <thead class="table-header">
+          <tr>
+            <th>CÓDIGO</th>
+            <th>IDENTIFICACIÓN</th>
+            <th>APELLIDOS</th>
+            <th>NOMBRES</th>
+            <th>CORREO</th>
+            <th>GESTIÓN</th>
+          </tr>
+        </thead>
+        <tbody class="table-body">
+          <tr *ngFor="let student of students; let idx = index" 
+              (click)="selectStudent(student)"
+              [class.table-active]="selectedStudent?.id === student.id"
+              class="table-row">
+            <td><strong>#{{ student.id }}</strong></td>
+            <td>{{ student.dni }}</td>
+            <td>{{ student.lastName }}</td>
+            <td>{{ student.firstName }}</td>
+            <td>{{ student.email }}</td>
+            <td class="actions-cell">
+              <button class="btn btn-danger btn-sm" 
+                      (click)="deleteStudent(student.id!); $event.stopPropagation()"
+                      title="Dar de baja">
+                ❌ Dar de Baja
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="students.length === 0">
+            <td colspan="6" class="no-data">
+              💼 El directorio está vacío. Inicia registrando tu primer estudiante.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Panel de modificación de datos -->
+  <section *ngIf="selectedStudent" class="glass-card edit-section">
+    <h2 class="section-title">
+      🔧 Modificación de Datos
+    </h2>
+    <app-student-edit 
+      [student]="selectedStudent"
+      (studentUpdated)="onStudentUpdated()"
+      (cancelEdit)="selectedStudent = undefined">
+    </app-student-edit>
+  </section>
+</div>
